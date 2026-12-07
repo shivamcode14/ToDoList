@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card" aria-labelledby="app-title">
+        <header class="card-header">
+          <div>
+            <p class="eyebrow">MY TASKS</p>
+            <h1 id="app-title">Today</h1>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button">
+            Clear completed
+          </button>
+        </header>
+
+        <form id="form" class="task-form" autocomplete="off">
+          <label class="sr-only" for="text">Add a new task</label>
+          <input
+            id="text"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="What needs to be done?"
+          />
+          <button class="add-button" type="submit" aria-label="Add task">
+            <span aria-hidden="true">+</span>
+          </button>
+        </form>
+
+        <nav class="filters" aria-label="Filter tasks">
+          <button class="filter is-active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="active">Active</button>
+          <button class="filter" type="button" data-filter="done">Done</button>
+        </nav>
+
+        <ul id="list" class="task-list" aria-live="polite"></ul>
+
+        <footer class="card-footer">
+          <p id="count">0 tasks left</p>
+          <p id="progress">0% complete</p>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
